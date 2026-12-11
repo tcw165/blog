@@ -8,16 +8,16 @@ import { visit } from 'unist-util-visit';
  */
 export const diagram_focus_presets = {
   'stream-queue': {
-    left: 0.6,
-    top: 24,
-    width: 73,
-    height: 36,
-    origin_x: 37,
-    origin_y: 41,
+    left: 1.2,
+    top: 11,
+    width: 61,
+    height: 39,
+    origin_x: 31.7,
+    origin_y: 30.5,
     scale: 1,
     label: 'Streaming & message queue',
     focused_caption:
-      'Spotlight on the live path: client → gateway → queue → turn worker.',
+      'Spotlight on the live path: client → endpoints → queue → agent workers.',
     full_caption: 'Full platform map.',
   },
 };

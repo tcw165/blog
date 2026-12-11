@@ -54,17 +54,17 @@ When that SSE ends, the server tells the client to **short-poll**. That is how s
 The Infrastructure
 ------------------
 
-![AI platform architecture, with the streaming path from the client through the gateway, message queue, and turn worker in focus.](/images/2026-09-19-ai-product-in-finance-1-overview/fig-01.png "focus:stream-queue")
+![AI platform architecture, with the streaming path from the client through the endpoints, Temporal queue, and agent workers in focus.](/images/2026-09-19-ai-product-in-finance-1-overview/fig-01.png "focus:stream-queue")
 
-This is the map. The spotlight is the live path — gateway, queue, turn worker — because the other boxes have their own posts.
+This is the map. The spotlight is the live path — endpoints, queue, agent workers — because the other boxes have their own posts.
 
-On the user side, Android, iOS, and web talk to a **Gateway** with turn-based SSE plus short poll. The gateway does not run the agent. It accepts a turn, drops it on a **Message Queue**, and gives the client a `turn_id`. A **Turn Worker** pulls the job, writes the conversation, and drives an **Agent Loop**. The loop uses in-code skills and sub-agents, calls tools, reads a knowledge vector store, and talks to an LLM gateway that does the model routing.
+On the user side, Android, iOS, and web talk to **Endpoints** with turn-based SSE plus short poll. The endpoints do not run the agent. They accept a turn, hand it to **Temporal** (scheduler, message queue, DLQ), and give the client a `turn_id`. **Agent Workers** pull the job, write the conversation, and drive an **Agent Loop**. The loop uses in-code skills and sub-agents, calls tools, reads a knowledge vector store, and talks to an LLM gateway that does the model routing.
 
-The worker is the source of truth for a turn. It reads and writes a **Turn DB** and a **Conversation DB**. Tool traffic also lands in an analytical store. Traces record what the loop did.
+The worker is the source of truth for a turn. It reads and writes a **Job DB** and a **Chat DB**. Tool traffic also lands in an analytical store. Traces record what the loop did.
 
-On the engineer side there is a second path. A daily eval job runs the case fixtures I keep in the repo. Persona fixtures and scenario fixtures feed those cases. Production sampling can propose fixture updates through a PR. Ingestion jobs fill the knowledge store from things like filings, help-center docs, and corporate actions. None of that is this post.
+On the engineer side there is a second path. A daily eval job runs the **practices** I keep in the repo. A **Learner Agent** can propose fixture updates through a PR. Ingestion jobs fill the knowledge store from things like filings, help-center docs, and corporate actions. None of that is this post.
 
-The point of the map is this: the client never talks to the agent loop directly. It talks to the gateway. The gateway talks to a queue. The worker owns the turn. That split is what makes streaming and leaving the screen the same design.
+The point of the map is this: the client never talks to the agent loop directly. It talks to the endpoints. The endpoints talk to a queue. The worker owns the turn. That split is what makes streaming and leaving the screen the same design.
 
 The platform map is the boxes. The next figure is how the service is structured.
 
