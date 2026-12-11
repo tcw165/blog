@@ -17,8 +17,8 @@ export const diagram_focus_presets = {
     scale: 1,
     label: 'Streaming & message queue',
     focused_caption:
-      'Spotlight on the live path: client → endpoints → queue → agent workers.',
-    full_caption: 'Full platform map.',
+      'The live path: the phone, the door, the queue, the worker.',
+    full_caption: 'The whole map.',
   },
 };
 
