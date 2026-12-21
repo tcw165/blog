@@ -26,7 +26,7 @@ None of that is a new runner. It is the same cases, on a different schedule.
 
 One eval platform. Online and offline both read fixtures in code. A case is a history, a persona, and a scenario. A persona is the profile the questions reuse. A scenario is this session's clock and the facts the mocks must return. History is the turns already on the thread.
 
-![Eval platform. Online: daily eval and a weekly learner over traces run single-turn and multi-turn, write reports, update a dashboard, and an optimizer posts fixture changes as a PR stack. Offline: CI and an eval agent, or an engineer, run the REPL and a reporter posts to Slack. A case is history, persona, and scenario. The PR comes back as feedback with engineers in the loop.](/images/2026-10-14-ai-product-in-finance-5-close-loop/fig-03.png)
+![Test lab. Online: daily eval and a weekly sampler over traces run end-to-end and multi-turn evals, write reports, update a dashboard, and a learner agent posts fixture changes as a PR stack. Offline: CI and an eval agent, or an engineer, run the localized REPL and a reporter posts to Slack. A case is history, persona, and scenario. The PR comes back as feedback with engineers in the loop.](/images/2026-10-14-ai-product-in-finance-5-close-loop/fig-03.png)
 
 Online starts from a daily eval and a weekly learner over production traces.
 
